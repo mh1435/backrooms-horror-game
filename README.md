@@ -1,40 +1,46 @@
 # The Backrooms — Endless Reality
 
-A 3D Backrooms horror game built with Three.js, React, and Vite. Explore a procedurally-generated maze, collect 8 lost pages, and avoid The Hunter.
+A modular Three.js + React horror prototype built around a full maze-exploration
+loop: collect 8 hidden pages, manage stamina and flashlight battery, and survive
+an adaptive hunter roaming the level.
 
-## Features
+## Implemented Systems
 
-- First-person controller with physics, head-bobbing, stamina system
-- Dynamic flashlight with battery drain and flicker
-- Entity AI with state machine (roam, investigate, hunt, enrage), line-of-sight, and A* pathfinding
-- VHS/found-footage post-processing: film grain, chromatic aberration, fisheye, scanlines, vignette
-- Procedural maze generation with looping corridors
-- Synthesized audio (Web Audio API) — no external sound files needed
-- Flickering fluorescent lights with random outages
-- GLTFLoader asset system — drop your own .glb models and textures in /public/assets
-- Procedural fallback textures so the game always runs
+- First-person camera with smooth movement, collision, stamina drain/regeneration,
+  head-bob, and synthesized footstep audio
+- Handheld flashlight with real shadow casting, battery drain, low-power flicker,
+  and GLTF attachment support
+- Backrooms maze generation with damp carpet, mono-yellow wallpaper, ceiling tiles,
+  fluorescent flicker, dark corners, and distance fog
+- Hunter AI state machine with roaming, investigation, chase behavior, line-of-sight,
+  sprint hearing, and pathfinding over the maze graph
+- Found-footage style post stack using `EffectComposer` and a custom shader pass for
+  grain, scanlines, chromatic aberration, vignette, and fisheye distortion
+- Asset manifest pipeline using `GLTFLoader` for the hunter, flashlight, and page props
+
+## Project Structure
+
+- `src/App.tsx` — HUD, overlays, and game shell
+- `src/game/Game.ts` — Main runtime and gameplay loop
+- `src/game/world.ts` — Maze assembly, lights, colliders, and page placement
+- `src/game/hunterAI.ts` — Enemy state machine and navigation
+- `src/game/playerController.ts` — Input, camera, stamina, and movement
+- `src/game/assets.ts` — Texture/model loading and clone helpers
+- `src/game/assetManifest.ts` — Swap-friendly local/public asset URL manifest
 
 ## Controls
 
-- **WASD** — Move
-- **Mouse** — Look
-- **Shift** — Sprint (drains stamina)
-- **F** — Toggle flashlight
-- **Space** — Jump / Interact
+- `WASD` — Move
+- `Mouse` — Look
+- `Shift` — Sprint
+- `F` — Toggle flashlight
 
 ## Custom Assets
 
-Drop your own models and textures in `public/assets/`. See `public/assets/README.md` for details. The game falls back to procedural assets when files are missing.
+Populate `public/assets/models/` and `public/assets/textures/` with your production
+art. See `public/assets/README.md` for naming conventions and PBR guidance.
 
-## Tech Stack
-
-- Three.js (WebGL 3D rendering)
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- Lucide React icons
-
-## Getting Started
+## Run
 
 ```bash
 npm install
